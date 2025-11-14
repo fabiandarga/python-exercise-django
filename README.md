@@ -56,4 +56,57 @@ Datenbank Migration ausführen:
 pipenv run python manage.py migrate --fake-initial
 ```
 
-
+employees/templates/employees/list.html
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Employees</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Vorname</th>
+                <th>Nachname</th>
+                <th>Abteilung</th>
+                <th>Gehalt</th>
+                <th>Hire Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee.id }}</td>
+                <td>{{ employee.vorname }}</td>
+                <td>{{ employee.nachname }}</td>
+                <td>{{ employee.abteilung }}</td>
+                <td>{{ employee.gehalt }}</td>
+                <td>{{ employee.einstellungsdatum }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+```
