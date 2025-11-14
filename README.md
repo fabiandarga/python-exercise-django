@@ -21,7 +21,7 @@ Besuche die Seite unter: (http://127.0.0.1:8000/)
 
 ## App erstellen
 ```python
-pipenv python manage.py startapp employees
+pipenv run python manage.py startapp employees
 ```
 
 ##  Datenbank einrichten
